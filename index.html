@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوجوانان فرهنگی چهارده معصوم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+        body { font-family: 'Vazirmatn', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(135deg, #0f766e 0%, #164e63 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <nav class="bg-teal-700 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-mosque text-3xl"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold">نوجوانان فرهنگی</h1>
+                        <p class="text-sm -mt-1">چهارده معصوم</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#" onclick="showSection('announcements')" class="hover:text-teal-200 flex items-center gap-1">
+                        <i class="fas fa-bullhorn"></i> اطلاع رسانی
+                    </a>
+                    <button onclick="showAdminLogin()" class="bg-white text-teal-700 px-4 py-2 rounded-lg font-medium hover:bg-teal-100 flex items-center gap-2">
+                        <i class="fas fa-shield-alt"></i> پنل ادمین
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="registration-section" class="hero-bg min-h-screen flex items-center justify-center py-12">
+        <div class="max-w-md w-full mx-4 bg-white rounded-3xl shadow-2xl p-8">
+            <div class="text-center mb-8">
+                <i class="fas fa-users text-6xl text-teal-600 mb-4"></i>
+                <h2 class="text-3xl font-bold text-teal-800">ثبت نام کنید</h2>
+                <p class="text-teal-600 mt-2">برای ورود به بخش اطلاع رسانی</p>
+            </div>
+            <form id="register-form" onsubmit="handleRegister(event)" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">نام</label>
+                    <input type="text" id="first-name" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">نام خانوادگی</label>
+                    <input type="text" id="last-name" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">شماره تلفن</label>
+                    <input type="tel" id="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">نام و نام خانوادگی خانوار</label>
+                    <input type="text" id="family" class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-teal-500">
+                </div>
+                <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white py-4 rounded-2xl font-medium text-lg transition-colors">
+                    ثبت نام و ورود به اطلاع رسانی
+                </button>
+            </form>
+            <div class="mt-6 text-center text-xs text-gray-500">
+                ساخته شده توسط آقای حسین عمورمضان زاده
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcements Section -->
+    <div id="announcements-section" class="hidden max-w-7xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-teal-800">اطلاع رسانی</h2>
+            <div onclick="logout()" class="cursor-pointer text-teal-600 hover:text-teal-800 flex items-center gap-2">
+                <i class="fas fa-sign-out-alt"></i> خروج
+            </div>
+        </div>
+        <div id="posts-feed" class="space-y-6">
+            <!-- Posts will be added by JS -->
+        </div>
+        <div class="mt-12 text-center text-sm text-gray-500">
+            ساخته شده توسط آقای حسین عمورمضان زاده
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" onclick="if(event.target === this) hideAdminLogin()" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-sm w-full mx-4 p-8">
+            <h3 class="text-2xl font-bold text-center mb-6">پنل ادمین</h3>
+            <input id="admin-password" type="password" placeholder="رمز عبور" class="w-full px-4 py-3 border border-gray-300 rounded-2xl mb-4 focus:outline-none focus:border-teal-500">
+            <button onclick="loginAdmin()" class="w-full bg-teal-700 text-white py-4 rounded-2xl font-medium">ورود</button>
+            <p class="text-center text-xs text-gray-400 mt-4">رمز: Hossein4030</p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden max-w-7xl mx-auto px-4 py-8">
+        <div class="flex justify-between mb-6">
+            <h2 class="text-3xl font-bold">داشبورد مدیریت</h2>
+            <button onclick="logoutAdmin()" class="bg-red-500 text-white px-6 py-2 rounded-2xl">خروج</button>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Users -->
+            <div>
+                <h3 class="font-semibold text-xl mb-4 flex items-center gap-2"><i class="fas fa-users"></i> کاربران ثبت نام کرده</h3>
+                <div id="users-list" class="bg-white rounded-3xl shadow p-6 min-h-[400px]">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            
+            <!-- Create Post -->
+            <div>
+                <h3 class="font-semibold text-xl mb-4 flex items-center gap-2"><i class="fas fa-paper-plane"></i> ارسال محتوا</h3>
+                <div class="bg-white rounded-3xl shadow p-6">
+                    <textarea id="post-text" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-2xl mb-4" placeholder="متن اطلاع رسانی..."></textarea>
+                    
+                    <div class="flex gap-3 mb-4">
+                        <label class="cursor-pointer flex-1">
+                            <div class="border-2 border-dashed border-teal-300 rounded-2xl p-6 text-center hover:bg-teal-50">
+                                <i class="fas fa-image text-3xl text-teal-500 mb-2"></i>
+                                <p class="text-sm">تصویر</p>
+                                <input type="file" id="post-image" accept="image/*" class="hidden">
+                            </div>
+                        </label>
+                        <label class="cursor-pointer flex-1">
+                            <div class="border-2 border-dashed border-teal-300 rounded-2xl p-6 text-center hover:bg-teal-50">
+                                <i class="fas fa-video text-3xl text-teal-500 mb-2"></i>
+                                <p class="text-sm">ویدیو</p>
+                                <input type="file" id="post-video" accept="video/*" class="hidden">
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <button onclick="createPost()" class="w-full bg-teal-600 text-white py-4 rounded-2xl font-medium">ارسال به اطلاع رسانی</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let posts = JSON.parse(localStorage.getItem('posts')) || [
+            {
+                id: 1,
+                text: 'خوش آمدید به سایت فرهنگی نوجوانان چهارده معصوم! 🌟',
+                date: '۱۴۰۵/۰۳/۱۲',
+                type: 'text'
+            }
+        ];
+
+        function tailwindInit() {
+            tailwind.config = {
+                content: [],
+                theme: { extend: {} }
+            };
+        }
+
+        function showSection(section) {
+            document.getElementById('registration-section').classList.add('hidden');
+            document.getElementById('announcements-section').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            
+            if (section === 'announcements') {
+                document.getElementById('announcements-section').classList.remove('hidden');
+                renderPosts();
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const phone = document.getElementById('phone').value;
+            const family = document.getElementById('family').value;
+            
+            currentUser = { firstName, lastName, phone, family, date: new Date().toLocaleDateString('fa-IR') };
+            users.unshift(currentUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showSection('announcements');
+            alert('ثبت نام با موفقیت انجام شد! خوش آمدید به بخش اطلاع رسانی.');
+        }
+
+        function renderPosts() {
+            const feed = document.getElementById('posts-feed');
+            feed.innerHTML = posts.map(post => `
+                <div class="bg-white rounded-3xl shadow p-6">
+                    <div class="flex justify-between text-sm text-gray-500 mb-3">
+                        <span>اطلاع رسانی</span>
+                        <span>${post.date}</span>
+                    </div>
+                    <p class="text-lg leading-relaxed">${post.text}</p>
+                    ${post.image ? `<img src="${post.image}" class="mt-4 rounded-2xl w-full">` : ''}
+                </div>
+            `).join('');
+        }
+
+        function showAdminLogin() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            document.getElementById('admin-password').focus();
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function loginAdmin() {
+            const password = document.getElementById('admin-password').value;
+            if (password === 'Hossein4030') {
+                hideAdminLogin();
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderUsers();
+            } else {
+                alert('رمز عبور اشتباه است!');
+            }
+        }
+
+        function renderUsers() {
+            const list = document.getElementById('users-list');
+            list.innerHTML = users.length ? users.map(u => `
+                <div class="border-b border-gray-100 py-4 last:border-none">
+                    <div class="font-medium">${u.firstName} ${u.lastName}</div>
+                    <div class="text-sm text-gray-500">${u.phone} • ${u.family || 'بدون خانوار'}</div>
+                    <div class="text-xs text-gray-400">${u.date}</div>
+                </div>
+            `).join('') : '<p class="text-gray-400 text-center py-12">هنوز کاربری ثبت نام نکرده است</p>';
+        }
+
+        function createPost() {
+            const text = document.getElementById('post-text').value.trim();
+            if (!text) return alert('متن را وارد کنید');
+            
+            const newPost = {
+                id: Date.now(),
+                text: text,
+                date: new Date().toLocaleDateString('fa-IR'),
+                type: 'text'
+            };
+            
+            // Simple image handling (demo)
+            const imageInput = document.getElementById('post-image');
+            if (imageInput.files && imageInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    newPost.image = e.target.result;
+                    posts.unshift(newPost);
+                    localStorage.setItem('posts', JSON.stringify(posts));
+                    alert('محتوا با موفقیت ارسال شد!');
+                    document.getElementById('post-text').value = '';
+                    renderPosts();
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            } else {
+                posts.unshift(newPost);
+                localStorage.setItem('posts', JSON.stringify(posts));
+                alert('محتوا با موفقیت ارسال شد!');
+                document.getElementById('post-text').value = '';
+                renderPosts();
+            }
+        }
+
+        function logout() {
+            if (confirm('آیا مطمئنید که می‌خواهید خارج شوید؟')) {
+                currentUser = null;
+                document.getElementById('announcements-section').classList.add('hidden');
+                document.getElementById('registration-section').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            if (confirm('خروج از پنل ادمین؟')) {
+                document.getElementById('admin-dashboard').classList.add('hidden');
+                document.getElementById('registration-section').classList.remove('hidden');
+            }
+        }
+
+        // Initialize
+        tailwindInit();
+        console.log('%c✅ سایت فرهنگی نوجوانان چهارده معصوم آماده است!', 'color: #0f766e; font-size: 16px;');
+    </script>
+</body>
+</html>
